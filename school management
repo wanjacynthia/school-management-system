@@ -1,0 +1,139 @@
+#include <iostream>
+#include <queue>
+#include <stack>
+#include <map>
+#include <vector>
+#include <string>
+using namespace std;
+
+/* =========================================================
+   MODULE 1: STUDENT REGISTRATION (Binary Search Tree)
+   ========================================================= */
+struct Student {
+    string id, name;
+    Student(string i="", string n="") : id(i), name(n) {}
+};
+struct Node {
+    Student data;
+    Node* left;
+    Node* right;
+    Node(Student s) : data(s), left(nullptr), right(nullptr) {}
+};
+Node* insertStudent(Node* root, Student s) {
+    if (!root) return new Node(s);
+    if (s.id < root->data.id) root->left = insertStudent(root->left, s);
+    else root->right = insertStudent(root->right, s);
+    return root;
+}
+void searchStudent(Node* root, string id) {
+    if (!root) { cout << "Student not found.\n"; return; }
+    if (id == root->data.id) cout << "Found: " << root->data.name << endl;
+    else if (id < root->data.id) searchStudent(root->left, id);
+    else searchStudent(root->right, id);
+}
+
+/* =========================================================
+   MODULE 2: COURSE SCHEDULING (Queue)
+   ========================================================= */
+void courseScheduling() {
+    queue<string> course;
+    course.push("Cynthia");
+    course.push("Joshua");
+    course.push("Alvin");
+    course.push("Ryan");
+    cout << "\nCourse Queue Order:\n";
+    while (!course.empty()) {
+        cout << course.front() << " -> ";
+        course.pop();
+    }
+    cout << "End\n";
+}
+
+/* =========================================================
+   MODULE 3: FEE TRACKING (BST)
+   ========================================================= */
+struct Fee {
+    string id; int amount;
+    Fee(string i="", int a=0) : id(i), amount(a) {}
+};
+struct FeeNode {
+    Fee data;
+    FeeNode* left;
+    FeeNode* right;
+    FeeNode(Fee f) : data(f), left(nullptr), right(nullptr) {}
+};
+FeeNode* insertFee(FeeNode* root, Fee f) {
+    if (!root) return new FeeNode(f);
+    if (f.id < root->data.id) root->left = insertFee(root->left, f);
+    else root->right = insertFee(root->right, f);
+    return root;
+}
+void printFees(FeeNode* root) {
+    if (!root) return;
+    printFees(root->left);
+    cout << root->data.id << " - Ksh " << root->data.amount << endl;
+    printFees(root->right);
+}
+
+/* =========================================================
+   MODULE 4: LIBRARY SYSTEM (Stack + Map)
+   ========================================================= */
+void librarySystem() {
+    map<string, bool> books = { {"B101", true}, {"B102", true}, {"B103", true} };
+    stack<string> recent;
+    string isbn = "B101";
+    if (books[isbn]) {
+        books[isbn] = false;
+        recent.push("Borrowed " + isbn);
+    }
+    cout << "\nRecent Transaction: " << recent.top() << endl;
+}
+
+/* =========================================================
+   MODULE 5: PERFORMANCE ANALYTICS (Max Heap)
+   ========================================================= */
+void performanceAnalytics() {
+    priority_queue<int> scores;
+    scores.push(78); scores.push(92); scores.push(85);
+    cout << "\nTop Performers:\n";
+    while (!scores.empty()) {
+        cout << scores.top() << " ";
+        scores.pop();
+    }
+    cout << endl;
+}
+
+/* =========================================================
+   MAIN CONTROLLER
+   ========================================================= */
+int main() {
+    cout << "=== SCHOOL MANAGEMENT SYSTEM ===\n";
+
+    // Module 1: Student Registry
+    Node* root = nullptr;
+    root = insertStudent(root, {"CT204/121083/24", "Cynthia"});
+    root = insertStudent(root, {"CT204/119594/24", "Joshua"});
+    root = insertStudent(root, {"CT204/119571/24", "Alvin"});
+    root = insertStudent(root, {"CT204/119527/24", "Ryan"});
+    cout << "\nSearching Student:\n";
+    searchStudent(root, "CT204/119594/24");
+
+    // Module 2: Course Scheduling
+    courseScheduling();
+
+    // Module 3: Fee Tracking
+    cout << "\nFee Records:\n";
+    FeeNode* froot = nullptr;
+    froot = insertFee(froot, {"CT204/121083/24", 5000});
+    froot = insertFee(froot, {"CT204/119571/24", 4500});
+    printFees(froot);
+
+    // Module 4: Library System
+    librarySystem();
+
+    // Module 5: Performance Analytics
+    performanceAnalytics();
+
+    cout << "\n=== END OF SYSTEM ===\n";
+    return 0;
+}
